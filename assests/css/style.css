@@ -1,0 +1,42 @@
+body{
+  min-height: 100vh;
+  background: linear-gradient(
+    135deg,
+    #667eea,
+    #764ba2
+  );
+  color: white;
+}
+
+.card{
+    background: linear-gradient(
+    160deg,
+    #667eea,
+    #b7a3ca
+  );
+}
+
+
+.card-header h2{
+    height: 45px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+
+thead,tbody{
+    color:white
+}
+
+.spinner{
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: rgba(255, 255, 255, .75);
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
