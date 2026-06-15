@@ -42,7 +42,15 @@ function fetchcomment(){
 
             CreateComment(CommentArr.reverse())
         }
+
+
+        spinner.classList.add('d-none')
+
     }
+
+
+    spinner.classList.add('d-none')
+
 
 }
 
@@ -65,7 +73,6 @@ function CreateComment(arr){
 
     commentContainer.innerHTML =result;
 
-    spinner.classList.add('d-none')
 
 }
 
@@ -99,7 +106,14 @@ function onsubmit(ele){
             snackbar(xhr)
         }
 
+
+     spinner.classList.add('d-none')
+
     }
+
+
+    spinner.classList.add('d-none')
+
 
 }
 
@@ -118,7 +132,6 @@ function CreateNewComment(newobj,res){
 				   `
     commentContainer.prepend(tr)
     commentform.reset()
-    spinner.classList.add('d-none')
 
     snackbar(`The New Comment ID ${res.id} is Added Successfully!!`,'success')
 }
@@ -163,6 +176,10 @@ function OnEdit(ele){
 
 
     }
+
+
+    spinner.classList.add('d-none')
+
 }
 
 
@@ -185,7 +202,7 @@ function onupdate(){
 
     xhr.open('PUT',Update_url)
 
-    xhr.send(updateObj)
+    xhr.send(JSON.stringify(updateObj))
 
     xhr.onload = function (){
         if(xhr.status >= 200 && xhr.status <= 299){
