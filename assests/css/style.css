@@ -24,6 +24,10 @@ body{
     text-overflow: ellipsis;
 }
 
+.highlight{
+  background-color: darkgreen;
+}
+
 
 thead,tbody{
     color:white

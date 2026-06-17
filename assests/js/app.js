@@ -21,7 +21,7 @@ function snackbar(msg,icon){
     swal.fire({
         title : msg,
         icon : icon,
-        timer : 3000
+        timer : 2000
     })
 }
 
@@ -38,20 +38,10 @@ function fetchcomment(){
     xhr.onload = function (){
         if(xhr.status >= 200 && xhr.status <= 299){
             CommentArr = JSON.parse(xhr.response)
-
-
             CreateComment(CommentArr.reverse())
         }
-
-
         spinner.classList.add('d-none')
-
     }
-
-
-    spinner.classList.add('d-none')
-
-
 }
 
 
@@ -110,11 +100,6 @@ function onsubmit(ele){
      spinner.classList.add('d-none')
 
     }
-
-
-    spinner.classList.add('d-none')
-
-
 }
 
 
@@ -166,22 +151,17 @@ function OnEdit(ele){
             AddComment.classList.add('d-none')
             UpdateComment.classList.remove('d-none')
 
-
-
+            commentform.scrollIntoView({
+             behavior: 'smooth',
+             block: 'start'
+            });
         }else{
             snackbar(xhr)
         }
-
         spinner.classList.add('d-none')
-
-
     }
 
-
-    spinner.classList.add('d-none')
-
 }
-
 
 function onupdate(){
     spinner.classList.remove('d-none')
@@ -216,6 +196,18 @@ function onupdate(){
             UpdateComment.classList.add('d-none')
 
             snackbar(`The Comment Id ${updateId} is Updated Successfully!!`,'success')
+            let row = document.getElementById(updateId)
+            row.scrollIntoView({
+                behavior: 'smooth',
+                block: 'center'
+            });
+
+            row.classList.add('highlight');
+
+            setTimeout(() => {
+                row.classList.remove('highlight');
+            }, 4000);
+
         }else{
             snackbar(xhr)
         }
@@ -231,64 +223,48 @@ function onupdate(){
 
 
 function Onremove(ele){
-    spinner.classList.remove('d-none')
 
     let removeId = ele.closest('tr').id
 
-        Swal.fire({
-    title: "Are you sure?",
-    text: "You won't be able to revert this!",
-    icon: "warning",
-    showCancelButton: true,
-    confirmButtonColor: "#3085d6",
-    cancelButtonColor: "#d33",
-    confirmButtonText: "Yes, delete it!"
-    }).then((result) => {
-    if (result.isConfirmed){
-        
-    let remove_Url = `${Base_url}/${removeId}`
+    Swal.fire({
+        title: "Are you sure?",
+        text: "You won't be able to revert this!",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonColor: "#3085d6",
+        cancelButtonColor: "#d33",
+        confirmButtonText: "Yes, delete it!"
+        }).then((result) => {
+        if (result.isConfirmed){
+            spinner.classList.remove('d-none')
+                
+            let remove_Url = `${Base_url}/${removeId}`
 
 
-    let xhr = new XMLHttpRequest()
+            let xhr = new XMLHttpRequest()
 
-    xhr.open('DELETE',remove_Url)
+            xhr.open('DELETE',remove_Url)
 
-    xhr.send(null)
+            xhr.send(null)
 
-    xhr.onload =function(){
-        if(xhr.status >= 200 && xhr.status <= 299){
+            xhr.onload =function(){
+                if(xhr.status >= 200 && xhr.status <= 299){
 
-            ele.closest('tr').remove()
+                    ele.closest('tr').remove()
 
-            snackbar(`The Comment Id ${removeId} is Removed Successfully!!!`,'success')
-            
-        }else{
-            snackbar(xhr)
+                    snackbar(`The Comment Id ${removeId} is Removed Successfully!!!`,'success')
+                    
+                }else{
+                    snackbar(xhr)
+                }
+
+
+            spinner.classList.add('d-none')
+
+            }
         }
-
-
-      spinner.classList.add('d-none')
-
-    }
-    }
     });
 
-
-
-
-
-
-
-
-
-
-
  }
-
-
-
-
-
-
 commentform.addEventListener('submit',onsubmit)
 UpdateComment.addEventListener('click',onupdate)
